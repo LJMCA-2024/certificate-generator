@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Certificate Generator</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+</head>
+<body>
+
+  <div class="app-wrapper">
+    <h1 class="app-title">Certificate Generator</h1>
+
+    <!-- Form Panel -->
+    <div class="form-panel">
+      <div class="form-group">
+        <label for="recipientName">Recipient Name</label>
+        <input type="text" id="recipientName" placeholder="e.g. Jane Doe" />
+      </div>
+      <div class="form-group">
+        <label for="eventName">Event Name</label>
+        <input type="text" id="eventName" placeholder="e.g. National Science Olympiad 2026" />
+      </div>
+      <div class="form-group">
+        <label for="achievement">Achievement</label>
+        <select id="achievement">
+          <option value="Participation">Participation</option>
+          <option value="1st Place">1st Place</option>
+          <option value="2nd Place">2nd Place</option>
+          <option value="3rd Place">3rd Place</option>
+          <option value="Excellence">Excellence</option>
+          <option value="Outstanding Performance">Outstanding Performance</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="issuedBy">Issued By</label>
+        <input type="text" id="issuedBy" placeholder="e.g. The Organizing Committee" />
+      </div>
+      <div class="form-group">
+        <label for="certDate">Date</label>
+        <input type="date" id="certDate" />
+      </div>
+      <div class="form-actions">
+        <button class="btn-preview" onclick="generateCertificate()">Preview Certificate</button>
+        <button class="btn-download" onclick="downloadPDF()">Download PDF</button>
+      </div>
+    </div>
+
+    <!-- Certificate Preview -->
+    <div class="preview-section" id="previewSection">
+      <h2 class="preview-label">Certificate Preview</h2>
+      <div class="cert-wrapper">
+        <div class="certificate" id="certificate">
+          <!-- Corner ornaments -->
+          <span class="corner top-left"></span>
+          <span class="corner top-right"></span>
+          <span class="corner bottom-left"></span>
+          <span class="corner bottom-right"></span>
+
+          <div class="cert-inner">
+            <div class="cert-header">
+              <div class="cert-logo">&#127775;</div>
+              <p class="cert-subtitle">This certificate is proudly presented to</p>
+            </div>
+
+            <h2 class="cert-recipient" id="displayName">Recipient Name</h2>
+
+            <p class="cert-body">
+              In recognition of <strong id="displayAchievement">Participation</strong> in
+            </p>
+            <h3 class="cert-event" id="displayEvent">Event Name</h3>
+
+            <div class="cert-divider">
+              <span></span><span class="diamond">&#9670;</span><span></span>
+            </div>
+
+            <div class="cert-footer">
+              <div class="cert-sig">
+                <div class="sig-line"></div>
+                <p id="displayIssuedBy">Organizing Committee</p>
+                <small>Authorized Signatory</small>
+              </div>
+              <div class="cert-seal">&#127941;</div>
+              <div class="cert-sig">
+                <div class="sig-line"></div>
+                <p id="displayDate">Date</p>
+                <small>Date of Issue</small>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
